@@ -238,6 +238,11 @@ footer span{color:var(--text-muted);font-size:.75rem}
         <h3>Dark by Design</h3>
         <p>Every surface tuned for midnight sessions. No blinding light mode surprise. Pure dark from boot to shutdown, the way Discord should feel at 3 AM.</p>
       </div>
+      <div class="bento-card">
+        <div class="bento-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></div>
+        <h3>One-Click Install</h3>
+        <p>Download, extract, run. No build tools, no terminal, no config files.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -319,29 +324,29 @@ let lastY=0;
 addEventListener('scroll',()=>{const y=scrollY;gsap.to('.nav-inner',{y:y>lastY&&y>300?-80:0,duration:.35,overwrite:true});lastY=y},{passive:true});
 
 /* ── HERO ENTRANCE ── */
-const tl=gsap.timeline({delay:.15});
-tl.to('#heroBadge',{opacity:1,y:0,duration:.6,ease:'power3.out'})
-  .to('#heroLogo',{opacity:1,y:0,scale:1,duration:.8,ease:'back.out(1.4)'},'-=.4')
-  .to('#heroTitle',{opacity:1,y:0,duration:.7,ease:'power3.out'},'-=.5')
-  .to('.hero-sub',{opacity:1,y:0,duration:.6,ease:'power3.out'},'-=.4')
-  .to('#heroActions',{opacity:1,y:0,duration:.5,ease:'power3.out'},'-=.3')
-  .to('#heroScroll',{opacity:.5,duration:.8,ease:'power2.out'},'-=.2');
+const tl=gsap.timeline({delay:.2});
+tl.to('#heroBadge',{opacity:1,y:0,duration:.8,ease:'power2.out'})
+  .to('#heroLogo',{opacity:1,y:0,scale:1,duration:1,ease:'back.out(1.2)'},'-=.5')
+  .to('#heroTitle',{opacity:1,y:0,duration:.9,ease:'power2.out'},'-=.6')
+  .to('.hero-sub',{opacity:1,y:0,duration:.8,ease:'power2.out'},'-=.5')
+  .to('#heroActions',{opacity:1,y:0,duration:.7,ease:'power2.out'},'-=.4')
+  .to('#heroScroll',{opacity:.5,duration:1,ease:'power2.out'},'-=.3');
 
 /* ── HERO PARALLAX ── */
-gsap.to('#heroLogo',{scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1.5},y:-80,scale:.7});
-gsap.to('#heroTitle',{scrollTrigger:{trigger:'.hero',start:'top top',end:'80% top',scrub:1.5},y:-40});
-gsap.to('.hero-sub',{scrollTrigger:{trigger:'.hero',start:'top top',end:'60% top',scrub:1.5},y:-20});
-gsap.to('#heroActions',{scrollTrigger:{trigger:'.hero',start:'top top',end:'55% top',scrub:1.5},y:-10});
+gsap.to('#heroLogo',{scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:2},y:-60,scale:.8});
+gsap.to('#heroTitle',{scrollTrigger:{trigger:'.hero',start:'top top',end:'80% top',scrub:2},y:-30});
+gsap.to('.hero-sub',{scrollTrigger:{trigger:'.hero',start:'top top',end:'60% top',scrub:2},y:-15});
+gsap.to('#heroActions',{scrollTrigger:{trigger:'.hero',start:'top top',end:'55% top',scrub:2},y:-8});
 
 /* ── FEATURES ── */
-gsap.from('.features-header',{scrollTrigger:{trigger:'.features-header',start:'top 85%',once:true},opacity:0,y:40,duration:.7,ease:'power3.out'});
+gsap.from('.features-header',{scrollTrigger:{trigger:'.features-header',start:'top 88%',once:true},opacity:0,y:30,duration:.9,ease:'power2.out'});
 gsap.utils.toArray('.bento-card').forEach((c,i)=>{
-  gsap.from(c,{scrollTrigger:{trigger:c,start:'top 90%',once:true},opacity:0,y:30,duration:.6,delay:i*.05,ease:'power3.out'});
+  gsap.from(c,{scrollTrigger:{trigger:c,start:'top 92%',once:true},opacity:0,y:20,duration:.9,delay:i*.08,ease:'power2.out'});
 });
 
 /* ── SHOWCASE ── */
-gsap.from('.showcase-frame',{scrollTrigger:{trigger:'.showcase-frame',start:'top 88%',once:true},
-  opacity:0,y:60,scale:.96,duration:1,ease:'power3.out'});
+gsap.from('.showcase-frame',{scrollTrigger:{trigger:'.showcase-frame',start:'top 90%',once:true},
+  opacity:0,y:40,scale:.97,duration:1.1,ease:'power2.out'});
 
 /* ── STATS COUNTER ── */
 gsap.utils.toArray('.stat-num').forEach(el=>{
@@ -351,7 +356,7 @@ gsap.utils.toArray('.stat-num').forEach(el=>{
   }});
 });
 gsap.utils.toArray('.stat-cell').forEach((c,i)=>{
-  gsap.from(c,{scrollTrigger:{trigger:c,start:'top 88%',once:true},opacity:0,y:20,duration:.5,delay:i*.06,ease:'power3.out'});
+  gsap.from(c,{scrollTrigger:{trigger:c,start:'top 90%',once:true},opacity:0,y:15,duration:.7,delay:i*.07,ease:'power2.out'});
 });
 
 /* ── CTA ── */
