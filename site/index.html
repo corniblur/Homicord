@@ -146,6 +146,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:.75rem 0;opacity:0;t
 .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border-radius:var(--radius);overflow:hidden}
 .stat-cell{background:var(--bg-card);padding:3rem 1.5rem;text-align:center;transition:background .3s}
 .stat-cell:hover{background:#1a1a1f}
+.stat-cell.plugin-trigger:hover .stat-num{background:var(--red);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;transition:all .3s}
 .stat-num{font-size:clamp(2.2rem,4vw,3rem);font-weight:900;letter-spacing:-.04em;
   background:linear-gradient(135deg,var(--text),var(--text-secondary));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
   font-variant-numeric:tabular-nums}
