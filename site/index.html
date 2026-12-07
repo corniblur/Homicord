@@ -329,9 +329,9 @@ tl.to('#heroBadge',{opacity:1,y:0,duration:.6,ease:'power3.out'})
 
 /* ── HERO PARALLAX ── */
 gsap.to('#heroLogo',{scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1.5},y:-80,scale:.7});
-gsap.to('#heroTitle',{scrollTrigger:{trigger:'.hero',start:'top top',end:'80% top',scrub:1.5},y:-40,opacity:0});
-gsap.to('.hero-sub',{scrollTrigger:{trigger:'.hero',start:'top top',end:'60% top',scrub:1.5},y:-20,opacity:0});
-gsap.to('#heroActions',{scrollTrigger:{trigger:'.hero',start:'top top',end:'55% top',scrub:1.5},y:-10,opacity:0});
+gsap.to('#heroTitle',{scrollTrigger:{trigger:'.hero',start:'top top',end:'80% top',scrub:1.5},y:-40});
+gsap.to('.hero-sub',{scrollTrigger:{trigger:'.hero',start:'top top',end:'60% top',scrub:1.5},y:-20});
+gsap.to('#heroActions',{scrollTrigger:{trigger:'.hero',start:'top top',end:'55% top',scrub:1.5},y:-10});
 
 /* ── FEATURES ── */
 gsap.from('.features-header',{scrollTrigger:{trigger:'.features-header',start:'top 85%',once:true},opacity:0,y:40,duration:.7,ease:'power3.out'});
