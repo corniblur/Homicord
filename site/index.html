@@ -58,8 +58,15 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:.75rem 0;opacity:0;t
 .nav-right a:hover{color:var(--text);background:rgba(255,255,255,.05)}
 .nav-cta{background:var(--red)!important;color:#fff!important;font-weight:600!important;border-radius:var(--radius-sm)!important;transition:all .25s!important}
 .nav-cta:hover{background:#dc2626!important;box-shadow:0 0 20px var(--red-glow)!important;transform:translateY(-1px)!important}
-.nav-mobile{display:none;background:none;border:none;color:var(--text);cursor:pointer;padding:.5rem}
-.nav-mobile svg{width:22px;height:22px}
+.nav-mobile{display:none;background:none;border:none;color:var(--text);cursor:pointer;padding:.5rem;position:relative;z-index:10}
+.nav-mobile svg{width:22px;height:22px;transition:transform .3s}
+.nav-mobile.open svg{transform:rotate(90deg)}
+.mobile-menu{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:199;background:rgba(9,9,11,.95);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;opacity:0;transition:opacity .3s ease}
+.mobile-menu.open{display:flex;opacity:1}
+.mobile-menu a{color:var(--text);text-decoration:none;font-size:1.3rem;font-weight:600;letter-spacing:-.02em;padding:.6rem 2rem;border-radius:var(--radius-sm);transition:all .2s}
+.mobile-menu a:hover{color:var(--red);background:var(--red-dim)}
+.mobile-menu .btn{margin-top:1rem;font-size:1rem;padding:1rem 2.5rem}
 
 /* ── HERO ── */
 .hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;z-index:2;padding:7rem 2rem 4rem}
@@ -71,7 +78,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:.75rem 0;opacity:0;t
 .hero-badge span{font-family:var(--mono);font-weight:500;letter-spacing:.02em}
 .hero-logo{width:96px;height:96px;border-radius:24px;margin-bottom:2rem;opacity:0;transform:translateY(30px) scale(.85);
   box-shadow:0 0 80px var(--red-glow),0 20px 60px rgba(0,0,0,.5)}
-.hero h1{font-size:clamp(4rem,10vw,8rem);font-weight:900;letter-spacing:-.06em;line-height:.88;opacity:0;transform:translateY(30px)}
+.hero h1{font-size:clamp(4rem,10vw,8rem);font-weight:900;letter-spacing:-.06em;line-height:.88;opacity:0;transform:translateY(30px);text-shadow:0 0 80px rgba(239,68,68,.12)}
 .hero h1 .accent{background:linear-gradient(135deg,var(--red) 0%,#f97316 50%,var(--red) 100%);background-size:200% auto;
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 3s ease-in-out infinite}
 @keyframes shimmer{0%{background-position:0% center}50%{background-position:100% center}100%{background-position:0% center}}
@@ -79,7 +86,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:.75rem 0;opacity:0;t
 .hero-actions{display:flex;gap:.75rem;margin-top:2.5rem;flex-wrap:wrap;justify-content:center;opacity:0;transform:translateY(20px)}
 .btn{padding:.75rem 1.8rem;border-radius:var(--radius-sm);font-size:.85rem;font-weight:600;text-decoration:none;
   display:inline-flex;align-items:center;gap:.5rem;transition:all .3s cubic-bezier(.16,1,.3,1);will-change:transform;cursor:pointer;border:none}
-.btn-primary{background:var(--red);color:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3),0 0 40px rgba(239,68,68,.12)}
+.btn-primary{background:linear-gradient(135deg,var(--red),#dc2626);color:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3),0 0 40px rgba(239,68,68,.12)}
 .btn-primary:hover{box-shadow:0 4px 20px rgba(0,0,0,.3),0 0 50px var(--red-glow);transform:translateY(-2px)}
 .btn-ghost{background:rgba(255,255,255,.05);color:var(--text);border:1px solid var(--border)}
 .btn-ghost:hover{background:rgba(255,255,255,.08);border-color:var(--border-hover);transform:translateY(-2px)}
@@ -91,7 +98,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:.75rem 0;opacity:0;t
 .client{position:relative;z-index:2;padding:0 2rem 8rem}
 .client-inner{max-width:1100px;margin:0 auto}
 .client-card{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;padding:4rem;border-radius:var(--radius);
-  border:1px solid var(--border);background:var(--bg-card);position:relative;overflow:hidden}
+  border:1px solid var(--border);background:var(--bg-card);position:relative;overflow:hidden;transition:border-color .4s}
+.client-card:hover{border-color:rgba(239,68,68,.12)}
 .client-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 20% 0%,rgba(239,68,68,.05),transparent 60%);pointer-events:none}
 .client-badge{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--mono);font-size:.65rem;font-weight:600;
   color:#22c55e;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.2);padding:.25rem .7rem;border-radius:100px;
@@ -103,7 +111,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:.75rem 0;opacity:0;t
 .client-features li svg{width:18px;height:18px;color:var(--red);flex-shrink:0}
 .client-screenshot{position:relative;border-radius:var(--radius-sm);overflow:hidden;border:1px solid var(--border);
   box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 1px rgba(255,255,255,.1);aspect-ratio:16/10;background:var(--bg-elevated)}
-.client-screenshot img{width:100%;height:100%;object-fit:cover;display:block}
+.client-screenshot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.client-screenshot:hover img{transform:scale(1.02)}
 .client-screenshot::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent 60%,rgba(239,68,68,.04));pointer-events:none}
 
 /* ── FEATURES GRID ── */
@@ -117,9 +126,9 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:.75rem 0;opacity:0;t
 .section-desc{color:var(--text-secondary);font-size:1rem;line-height:1.7;max-width:500px;margin:.8rem auto 0}
 .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border-radius:var(--radius);overflow:hidden}
 .feature-card{background:var(--bg-card);padding:2.5rem 2rem;position:relative;transition:background .3s ease}
-.feature-card:hover{background:var(--bg-card-hover)}
-.feature-icon{width:44px;height:44px;border-radius:12px;background:var(--red-dim);display:flex;align-items:center;justify-content:center;color:var(--red);margin-bottom:1.2rem;transition:all .3s}
-.feature-card:hover .feature-icon{background:rgba(239,68,68,.15);box-shadow:0 0 20px rgba(239,68,68,.1)}
+.feature-card:hover{background:var(--bg-card-hover);box-shadow:inset 0 1px 0 rgba(239,68,68,.08)}
+.feature-icon{width:44px;height:44px;border-radius:12px;background:var(--red-dim);display:flex;align-items:center;justify-content:center;color:var(--red);margin-bottom:1.2rem;transition:all .4s cubic-bezier(.16,1,.3,1)}
+.feature-card:hover .feature-icon{background:rgba(239,68,68,.18);box-shadow:0 0 30px rgba(239,68,68,.15);transform:translateY(-2px)}
 .feature-icon svg{width:20px;height:20px}
 .feature-card h3{font-size:.95rem;font-weight:700;margin-bottom:.5rem;letter-spacing:-.01em}
 .feature-card p{color:var(--text-secondary);font-size:.82rem;line-height:1.65}
@@ -133,7 +142,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:.75rem 0;opacity:0;t
 .stats-inner{max-width:1000px;margin:0 auto}
 .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border-radius:var(--radius);overflow:hidden}
 .stat-cell{background:var(--bg-card);padding:3rem 1.5rem;text-align:center;transition:background .3s}
-.stat-cell:hover{background:var(--bg-card-hover)}
+.stat-cell:hover{background:var(--bg-card-hover);box-shadow:inset 0 1px 0 rgba(239,68,68,.06)}
 .stat-cell.plugin-trigger:hover .stat-num{background:var(--red);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;transition:all .3s}
 .stat-num{font-size:clamp(2.2rem,4vw,3rem);font-weight:900;letter-spacing:-.04em;
   background:linear-gradient(135deg,var(--text),var(--text-secondary));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
@@ -154,7 +163,9 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:.75rem 0;opacity:0;t
 .verify-links{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
 .verify-link{display:flex;align-items:center;gap:.8rem;padding:1rem 1.2rem;border-radius:var(--radius-sm);border:1px solid var(--border);
   background:rgba(255,255,255,.02);text-decoration:none;color:var(--text);transition:all .25s}
-.verify-link:hover{border-color:var(--border-hover);background:rgba(255,255,255,.04);transform:translateY(-1px)}
+.verify-link:hover{border-color:var(--border-hover);background:rgba(255,255,255,.04);transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,0,0,.2)}
+.verify-link:hover .verify-link-icon{background:var(--red-dim)}
+.verify-link:hover .verify-link-icon svg{color:var(--red);transition:color .3s}
 .verify-link-icon{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .verify-link-icon svg{width:18px;height:18px;color:var(--text-secondary)}
 .verify-link-text{display:flex;flex-direction:column;min-width:0}
@@ -168,7 +179,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:.75rem 0;opacity:0;t
 .faq-item{background:var(--bg-card)}
 .faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;padding:1.2rem 1.5rem;background:none;border:none;color:var(--text);
   font-size:.9rem;font-weight:600;font-family:var(--font);cursor:pointer;text-align:left;transition:background .2s;border-bottom:1px solid var(--border)}
-.faq-q:hover{background:rgba(255,255,255,.02)}
+.faq-q:hover{background:rgba(255,255,255,.03)}
 .faq-q svg{width:18px;height:18px;color:var(--text-muted);flex-shrink:0;transition:transform .3s ease}
 .faq-item.open .faq-q svg{transform:rotate(45deg);color:var(--red)}
 .faq-a{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.16,1,.3,1),padding .3s ease;padding:0 1.5rem}
@@ -185,7 +196,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:.75rem 0;opacity:0;t
 .cta-pills{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin-bottom:2rem;position:relative}
 .cta-pills span{padding:.3rem .8rem;border-radius:100px;border:1px solid var(--border);font-size:.7rem;font-weight:500;
   color:var(--text-muted);font-family:var(--mono);letter-spacing:.02em;transition:all .2s}
-.cta-pills span:hover{border-color:var(--border-hover);color:var(--text-secondary)}
+.cta-pills span:hover{border-color:var(--border-hover);color:var(--text-secondary);background:rgba(255,255,255,.02)}
 .cta-note{margin-top:1.2rem;font-size:.7rem;color:var(--text-muted);letter-spacing:.08em;text-transform:uppercase;position:relative}
 
 /* ── FOOTER ── */
@@ -257,6 +268,24 @@ footer{position:relative;z-index:2;border-top:1px solid var(--border);padding:4r
 .legal-body ul li{padding:.2rem 0 .2rem 1rem;position:relative}
 .legal-body ul li::before{content:'\203A';position:absolute;left:0;color:var(--red);font-weight:700}
 
+/* ── BACK TO TOP ── */
+.back-top{position:fixed;bottom:2rem;right:2rem;z-index:100;width:42px;height:42px;border-radius:50%;background:var(--bg-card);border:1px solid var(--border);
+  color:var(--text-muted);cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(10px);pointer-events:none;
+  transition:all .3s cubic-bezier(.16,1,.3,1);backdrop-filter:blur(12px)}
+.back-top.visible{opacity:1;transform:translateY(0);pointer-events:auto}
+.back-top:hover{border-color:rgba(239,68,68,.3);color:var(--red);background:var(--bg-card-hover);box-shadow:0 0 20px rgba(239,68,68,.1)}
+.back-top svg{width:18px;height:18px}
+
+/* ── SECTION DIVIDER ── */
+.section-divider{max-width:200px;height:1px;margin:0 auto;background:linear-gradient(90deg,transparent,rgba(239,68,68,.15),transparent)}
+
+/* ── FOCUS STATES ── */
+:focus-visible{outline:2px solid rgba(239,68,68,.5);outline-offset:2px;border-radius:4px}
+a:focus-visible,button:focus-visible{outline:2px solid rgba(239,68,68,.5);outline-offset:2px}
+
+/* ── SELECTION ── */
+::selection{background:rgba(239,68,68,.25);color:var(--text)}
+
 /* ── RESPONSIVE ── */
 @media(max-width:1024px){
   .client-card{grid-template-columns:1fr;gap:2.5rem}
@@ -301,8 +330,22 @@ footer{position:relative;z-index:2;border-top:1px solid var(--border);padding:4r
       <a href="https://github.com/corniblur/Homicord" target="_blank">GitHub</a>
       <a href="https://github.com/corniblur/Homicord/releases/download/v1.0.5/Homicord.rar" class="nav-cta" download>Download</a>
     </div>
+    <button class="nav-mobile" id="navMobile" onclick="toggleMobile()" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
   </div>
 </nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#features" onclick="closeMobile()">Features</a>
+  <a href="#faq" onclick="closeMobile()">FAQ</a>
+  <a href="https://discord.gg/homicord" target="_blank">Discord</a>
+  <a href="https://github.com/corniblur/Homicord" target="_blank">GitHub</a>
+  <a href="https://github.com/corniblur/Homicord/releases/download/v1.0.5/Homicord.rar" class="btn btn-primary" download onclick="closeMobile()">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    Download
+  </a>
+</div>
 
 <section class="hero" id="hero">
   <div class="hero-inner">
@@ -353,6 +396,8 @@ footer{position:relative;z-index:2;border-top:1px solid var(--border);padding:4r
   </div>
 </section>
 
+<div class="section-divider"></div>
+
 <section class="features" id="features">
   <div class="features-inner">
     <div class="section-header">
@@ -396,8 +441,14 @@ footer{position:relative;z-index:2;border-top:1px solid var(--border);padding:4r
   </div>
 </section>
 
+<div class="section-divider"></div>
+
 <section class="stats" id="stats">
   <div class="stats-inner">
+    <div class="section-header" style="margin-bottom:3rem">
+      <div class="tag">Numbers</div>
+      <h2 class="section-title">The stats speak.</h2>
+    </div>
     <div class="stats-grid">
       <div class="stat-cell plugin-trigger" onclick="openPlugins()" style="cursor:pointer">
         <div class="stat-num" data-target="469" data-suffix="+">0</div>
@@ -418,6 +469,8 @@ footer{position:relative;z-index:2;border-top:1px solid var(--border);padding:4r
     </div>
   </div>
 </section>
+
+<div class="section-divider"></div>
 
 <section class="verify" id="verify">
   <div class="verify-inner">
@@ -453,6 +506,8 @@ footer{position:relative;z-index:2;border-top:1px solid var(--border);padding:4r
   </div>
 </section>
 
+<div class="section-divider"></div>
+
 <section class="faq" id="faq">
   <div class="faq-inner">
     <div class="section-header">
@@ -460,7 +515,7 @@ footer{position:relative;z-index:2;border-top:1px solid var(--border);padding:4r
       <h2 class="section-title">Frequently Asked Questions</h2>
     </div>
     <div class="faq-list">
-      <div class="faq-item">
+      <div class="faq-item open">
         <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">What is Homicord?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
         <div class="faq-a"><p>Homicord is a modified Discord client, forked from Equicord (itself based on Vencord). It bundles 469+ plugins from multiple sources, strips all telemetry, and adds exclusive features &mdash; 100% free and open source.</p></div>
       </div>
@@ -489,7 +544,7 @@ footer{position:relative;z-index:2;border-top:1px solid var(--border);padding:4r
     <div class="cta-card">
       <div class="tag">Get Started</div>
       <h2>Ready to switch?</h2>
-      <p>One download. Full control. Leave stock behind.</p>
+      <p>One download. Full control. No compromises. Leave stock Discord behind.</p>
       <div class="cta-pills">
         <span>zero telemetry</span>
         <span class="plugin-trigger" onclick="openPlugins()">469+ plugins</span>
@@ -504,6 +559,10 @@ footer{position:relative;z-index:2;border-top:1px solid var(--border);padding:4r
     </div>
   </div>
 </section>
+
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
 
 <footer>
   <div class="footer-inner">
@@ -535,7 +594,7 @@ footer{position:relative;z-index:2;border-top:1px solid var(--border);padding:4r
   </div>
   <div class="footer-bottom">
     <div>
-      <span>&copy; 2024 Homicord &mdash; Built by corniblur</span>
+      <span>&copy; 2024&ndash;2026 Homicord &mdash; Built by corniblur</span>
       <div class="footer-legal" style="margin-top:.5rem">
         <a onclick="openLegal('mentions')">Mentions l&eacute;gales</a>
         <a onclick="openLegal('privacy')">Confidentialit&eacute;</a>
@@ -568,6 +627,22 @@ footer{position:relative;z-index:2;border-top:1px solid var(--border);padding:4r
 
 gsap.registerPlugin(ScrollTrigger);
 
+/* ── MOBILE MENU ── */
+function toggleMobile(){
+  const m=document.getElementById('mobileMenu'),b=document.getElementById('navMobile');
+  m.classList.toggle('open');b.classList.toggle('open');
+  document.body.style.overflow=m.classList.contains('open')?'hidden':'';
+}
+function closeMobile(){
+  const m=document.getElementById('mobileMenu'),b=document.getElementById('navMobile');
+  m.classList.remove('open');b.classList.remove('open');
+  document.body.style.overflow='';
+}
+
+/* ── BACK TO TOP ── */
+const btt=document.getElementById('backTop');
+window.addEventListener('scroll',()=>{btt.classList.toggle('visible',scrollY>600)},{passive:true});
+
 /* ── SCROLL BAR ── */
 const bar=document.getElementById('scrollBar');
 window.addEventListener('scroll',()=>{bar.style.width=(scrollY/(document.documentElement.scrollHeight-innerHeight)*100)+'%'},{passive:true});
@@ -575,7 +650,13 @@ window.addEventListener('scroll',()=>{bar.style.width=(scrollY/(document.documen
 /* ── NAV ── */
 gsap.to('#nav',{opacity:1,y:0,duration:.6,delay:.3,ease:'power3.out'});
 let lastY=0;
-addEventListener('scroll',()=>{const y=scrollY;gsap.to('.nav-inner',{y:y>lastY&&y>300?-80:0,duration:.35,overwrite:true});lastY=y},{passive:true});
+const navInner=document.querySelector('.nav-inner');
+addEventListener('scroll',()=>{
+  const y=scrollY;
+  gsap.to('.nav-inner',{y:y>lastY&&y>300?-80:0,duration:.35,overwrite:true});
+  navInner.style.borderColor=y>100?'rgba(255,255,255,.1)':'rgba(255,255,255,.06)';
+  lastY=y;
+},{passive:true});
 
 /* ── HERO ENTRANCE ── */
 const tl=gsap.timeline({delay:.2});
@@ -600,6 +681,9 @@ gsap.from('.section-header',{scrollTrigger:{trigger:'.section-header',start:'top
 gsap.utils.toArray('.feature-card').forEach((c,i)=>{
   gsap.from(c,{scrollTrigger:{trigger:c,start:'top 92%',once:true},opacity:0,y:20,duration:.9,delay:i*.08,ease:'power2.out'});
 });
+
+/* ── STATS HEADER ── */
+gsap.from('.stats .section-header',{scrollTrigger:{trigger:'.stats .section-header',start:'top 88%',once:true},opacity:0,y:30,duration:.9,ease:'power2.out'});
 
 /* ── STATS COUNTER ── */
 gsap.utils.toArray('.stat-num').forEach(el=>{
@@ -626,6 +710,11 @@ gsap.from('.cta-card',{scrollTrigger:{trigger:'.cta-card',start:'top 85%',once:t
   opacity:0,y:40,duration:.8,ease:'power3.out'});
 gsap.from('.cta-pills span',{scrollTrigger:{trigger:'.cta-pills',start:'top 88%',once:true},
   opacity:0,y:10,duration:.4,ease:'power3.out',stagger:.05});
+
+/* ── SECTION DIVIDERS ── */
+gsap.utils.toArray('.section-divider').forEach(d=>{
+  gsap.from(d,{scrollTrigger:{trigger:d,start:'top 90%',once:true},scaleX:0,duration:.8,ease:'power2.out'});
+});
 
 /* ── FOOTER ── */
 gsap.from('.footer-inner > *',{scrollTrigger:{trigger:'.footer-inner',start:'top 95%',once:true},
